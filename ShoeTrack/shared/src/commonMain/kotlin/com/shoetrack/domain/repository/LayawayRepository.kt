@@ -27,5 +27,8 @@ interface LayawayRepository {
 
     fun observeSummaries(): Flow<List<LayawaySummary>>
 
+    /** Every payment recorded, oldest first, updated whenever one is added. */
+    fun observePayments(): Flow<List<Payment>>
+
     suspend fun getPendingSync(): List<Layaway>
 }

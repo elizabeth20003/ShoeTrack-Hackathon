@@ -11,6 +11,8 @@ import com.shoetrack.domain.model.Money
 import com.shoetrack.domain.notebook.NotebookEntry
 import com.shoetrack.presentation.create.NewLayawayScreen
 import com.shoetrack.presentation.create.NewLayawayViewModel
+import com.shoetrack.presentation.dashboard.DashboardScreen
+import com.shoetrack.presentation.dashboard.DashboardViewModel
 import com.shoetrack.presentation.detail.LayawayDetailScreen
 import com.shoetrack.presentation.detail.LayawayDetailViewModel
 import com.shoetrack.presentation.list.LayawayListScreen
@@ -41,7 +43,12 @@ fun AppNavigation(layawayToOpen: String? = null, onLayawayOpened: () -> Unit = {
                 onNewLayaway = { navController.navigate(NewLayawayRoute()) },
                 onScanNotebook = { navController.navigate(ScanRoute) },
                 onOpenLayaway = { id -> navController.navigate(LayawayDetailRoute(id)) },
+                onOpenDashboard = { navController.navigate(DashboardRoute) },
             )
+        }
+        composable<DashboardRoute> {
+            val viewModel = viewModel { koin.get<DashboardViewModel>() }
+            DashboardScreen(viewModel = viewModel, onBack = { navController.popBackStack() })
         }
         composable<NewLayawayRoute> { entry ->
             val prefill = entry.toRoute<NewLayawayRoute>().toNotebookEntry()

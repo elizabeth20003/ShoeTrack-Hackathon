@@ -14,6 +14,7 @@ import com.shoetrack.domain.repository.LayawayRepository
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import kotlin.time.Clock
 
@@ -90,6 +91,12 @@ internal class LayawayRepositoryImpl(
         .selectAllSummaries(mapper = ::layawaySummaryOf)
         .asFlow()
         .mapToList(dispatcher)
+
+    override fun observePayments(): Flow<List<Payment>> = paymentQueries
+        .selectAllPayments()
+        .asFlow()
+        .mapToList(dispatcher)
+        .map { rows -> rows.map { it.toDomain() } }
 
     override suspend fun getPendingSync(): List<Layaway> = withContext(dispatcher) {
         layawayQueries.selectPendingSync().executeAsList().map { it.toDomain() }

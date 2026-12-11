@@ -17,6 +17,9 @@ data class NewLayawayRoute(
 )
 
 @Serializable
+data object DashboardRoute
+
+@Serializable
 data object ScanRoute
 
 @Serializable

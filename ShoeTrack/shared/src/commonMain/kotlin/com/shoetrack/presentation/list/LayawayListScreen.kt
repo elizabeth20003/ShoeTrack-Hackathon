@@ -87,6 +87,7 @@ import org.jetbrains.compose.resources.stringArrayResource
 import org.jetbrains.compose.resources.stringResource
 import shoetrack.shared.generated.resources.Res
 import shoetrack.shared.generated.resources.clear
+import shoetrack.shared.generated.resources.dashboard_open
 import shoetrack.shared.generated.resources.empty_message
 import shoetrack.shared.generated.resources.empty_title
 import shoetrack.shared.generated.resources.error_load_failed
@@ -124,6 +125,7 @@ fun LayawayListScreen(
     onNewLayaway: () -> Unit,
     onScanNotebook: () -> Unit,
     onOpenLayaway: (String) -> Unit,
+    onOpenDashboard: () -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val query by viewModel.query.collectAsState()
@@ -141,6 +143,7 @@ fun LayawayListScreen(
         onScanNotebook,
         onOpenLayaway,
         onSyncClick = { showPairing = true },
+        onOpenDashboard = onOpenDashboard,
     )
     if (showPairing) {
         PairingDialog(
@@ -166,6 +169,7 @@ internal fun LayawayListContent(
     onScanNotebook: () -> Unit,
     onOpenLayaway: (String) -> Unit,
     onSyncClick: () -> Unit = {},
+    onOpenDashboard: () -> Unit = {},
 ) {
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -194,7 +198,17 @@ internal fun LayawayListContent(
                     )
 
                 is LayawayListUiState.Loaded ->
-                    LayawayGrid(uiState, query, syncStatus, onQueryChange, onFilterChange, onScanNotebook, onOpenLayaway, onSyncClick)
+                    LayawayGrid(
+                        uiState,
+                        query,
+                        syncStatus,
+                        onQueryChange,
+                        onFilterChange,
+                        onScanNotebook,
+                        onOpenLayaway,
+                        onSyncClick,
+                        onOpenDashboard,
+                    )
             }
         }
     }
@@ -210,6 +224,7 @@ private fun LayawayGrid(
     onScanNotebook: () -> Unit,
     onOpenLayaway: (String) -> Unit,
     onSyncClick: () -> Unit,
+    onOpenDashboard: () -> Unit,
 ) {
     LazyVerticalGrid(
         columns = GridCells.Fixed(1),
@@ -219,6 +234,11 @@ private fun LayawayGrid(
         modifier = Modifier.fillMaxSize(),
     ) {
         item(span = { FullWidth }) { Header(syncStatus, onSyncClick) }
+        item(span = { FullWidth }) {
+            OutlinedButton(onClick = onOpenDashboard, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(Res.string.dashboard_open))
+            }
+        }
         if (!state.hasAnyLayaways) {
             item(span = { FullWidth }) {
                 EmptyState(stringResource(Res.string.empty_title), stringResource(Res.string.empty_message))
@@ -284,7 +304,6 @@ private fun SyncPill(status: SyncStatus, onClick: () -> Unit) {
         when {
             status.hasFailed -> stringResource(Res.string.sync_failed)
             status.isSyncing -> stringResource(Res.string.sync_in_progress)
-
             status.nearbyDevices == 0 -> stringResource(Res.string.pair_title)
             status.lastSyncAt == null -> stringResource(Res.string.sync_nearby, status.nearbyDevices)
             else -> stringResource(Res.string.sync_nearby_synced, status.nearbyDevices, status.lastSyncAt.formatAsTime())

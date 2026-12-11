@@ -128,4 +128,20 @@
     <string name="remind_whatsapp">Remind on WhatsApp</string>
     <string name="remind_message">Hi %1$s, a reminder about your layaway of %2$s. Your remaining balance is %3$s. We look forward to seeing you!</string>
     <string name="remind_message_overdue">Hi %1$s, your layaway of %2$s has had no payments for a while. Your remaining balance is %3$s. When can you drop by to make a payment?</string>
+    <string name="dashboard_open">Dashboard</string>
+    <string name="dashboard_title">Dashboard</string>
+    <string name="dashboard_income">Income</string>
+    <string name="dashboard_last_30_days">Last 30 days: %1$s</string>
+    <string name="dashboard_payments_count">%1$d payments received</string>
+    <string name="dashboard_sales">Sales</string>
+    <string name="dashboard_portfolio">Portfolio owed</string>
+    <string name="dashboard_collected">%1$s of sales collected</string>
+    <string name="dashboard_status_title">Sales status</string>
+    <string name="health_on_time">On time</string>
+    <string name="health_on_time_desc">A payment in the last %1$d days</string>
+    <string name="health_late">Late</string>
+    <string name="health_late_desc">No payment for %1$d to %2$d days</string>
+    <string name="health_lost">Lost</string>
+    <string name="health_lost_desc">No payment for %1$d days or more</string>
+    <string name="dashboard_completed">%1$d sales fully paid</string>
 </resources>

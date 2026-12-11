@@ -13,6 +13,7 @@ import com.shoetrack.data.repository.SyncRepositoryImpl
 import com.shoetrack.data.sync.LanSyncEngine
 import com.shoetrack.data.sync.SyncSession
 import com.shoetrack.db.ShoeTrackDatabase
+import com.shoetrack.domain.model.DashboardPolicy
 import com.shoetrack.domain.model.OverduePolicy
 import com.shoetrack.domain.notebook.NotebookEntry
 import com.shoetrack.domain.repository.AiKeyRepository
@@ -32,6 +33,7 @@ import com.shoetrack.domain.usecase.EvaluateOverdueUseCase
 import com.shoetrack.domain.usecase.GetLayawayDetailUseCase
 import com.shoetrack.domain.usecase.LoadPhotoUseCase
 import com.shoetrack.domain.usecase.MergeSnapshotUseCase
+import com.shoetrack.domain.usecase.ObserveDashboardUseCase
 import com.shoetrack.domain.usecase.ObserveLayawaysUseCase
 import com.shoetrack.domain.usecase.PairWithDeviceUseCase
 import com.shoetrack.domain.usecase.ProcessPaymentUseCase
@@ -42,6 +44,7 @@ import com.shoetrack.domain.usecase.ScheduleOverdueReminderUseCase
 import com.shoetrack.domain.usecase.SearchCustomersUseCase
 import com.shoetrack.domain.usecase.StartLayawayUseCase
 import com.shoetrack.presentation.create.NewLayawayViewModel
+import com.shoetrack.presentation.dashboard.DashboardViewModel
 import com.shoetrack.presentation.detail.LayawayDetailViewModel
 import com.shoetrack.presentation.list.LayawayListViewModel
 import com.shoetrack.presentation.scan.ScanViewModel
@@ -63,6 +66,7 @@ private fun domainModule(deviceId: String): Module = module {
     single<IdGenerator> { UuidIdGenerator() }
 
     single { OverduePolicy() }
+    single { DashboardPolicy(lateAfterDays = get<OverduePolicy>().overdueAfterDays) }
 
     factory { CreateLayawayUseCase() }
     factory { ProcessPaymentUseCase() }
@@ -113,6 +117,7 @@ private fun domainModule(deviceId: String): Module = module {
     factory { PairWithDeviceUseCase(syncEngine = get()) }
     factory { RefreshOverdueUseCase(layawayRepository = get(), evaluateOverdue = get(), clock = get()) }
     factory { ObserveLayawaysUseCase(get()) }
+    factory { ObserveDashboardUseCase(layawayRepository = get(), policy = get(), clock = get()) }
     factory { SavePhotoUseCase(get()) }
     factory { LoadPhotoUseCase(get()) }
     factory {
@@ -177,6 +182,7 @@ private fun presentationModule(): Module = module {
             clock = get(),
         )
     }
+    factory { DashboardViewModel(observeDashboard = get()) }
     factory { ScanViewModel(recognizer = get(), cloudReader = get(), keys = get(), clock = get()) }
 }
 

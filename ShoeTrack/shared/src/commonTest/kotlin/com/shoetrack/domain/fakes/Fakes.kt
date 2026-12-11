@@ -58,6 +58,8 @@ class FakeLayawayRepository : LayawayRepository {
         layaways[layaway.id] = layaway
     }
 
+    override fun observePayments(): Flow<List<Payment>> = flow { emit(payments.toList()) }
+
     override suspend fun getById(id: String): Layaway? = layaways[id]
 
     override suspend fun getByState(state: LayawayState): List<Layaway> = layaways.values.filter { it.state == state }
